@@ -1,0 +1,119 @@
+<html>
+  <head>
+    <style>
+      body {
+        background-color: #060606;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 24px;
+      }
+
+      .input-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      input {
+        padding: 12px;
+        width: 200px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+
+      button {
+        padding: 12px 25px;
+        border: none;
+        background-color: #0288d1;
+        color: white;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #0277bd;
+      }
+
+      p {
+        margin-top: 20px;
+        font-size: 18px;
+        text-align: center;
+      }
+
+      #Score {
+        font-weight: bold;
+        margin-top: 10px;
+      }
+
+      /* Mobile responsive */
+      @media screen and (max-width: 400px) {
+        .input-container {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        input {
+          width: 100%;
+        }
+
+        button {
+          width: 100%;
+        }
+
+        h1 {
+          font-size: 20px;
+        }
+
+        p {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Guess the Number from 1 to 10</h1>
+
+    <div class="input-container">
+      <input id="number" placeholder="Enter the number">
+      <button onclick="check()">Check</button>
+    </div>
+
+    <p id="rorw">Enter the number is right/Wrong</p>
+    <p id="Score">Score: 10</p>
+
+    <script>
+      var Guessno = document.getElementById("number");
+      var R6W = document.getElementById("rorw");
+      var Randomno = Math.floor(Math.random() * 10) + 1;
+      var Score = document.getElementById("Score");
+      var TotalScore = 10;
+
+      function check() {
+        var enterno = Guessno.value;
+        if (Randomno == enterno) {
+          R6W.textContent = "Right! 🎉";
+          alert("You won! 💖");
+        } else {
+          R6W.textContent = "Wrong 😢";
+          TotalScore = TotalScore - 1;
+          Score.textContent = "Score: " + TotalScore;
+        }
+      }
+    </script>
+  </body>
+</html>
